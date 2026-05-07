@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en" class="intro-scroll">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Mother's Day</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&family=Dancing+Script:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="src/styles.css">
+
+</head>
+
+<body class="intro">
+
+
+
+
+    <nav>
+        <div class="nav-inner">
+            <div class="nav-brand">Mother's Day</div>
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#letter">Letter</a></li>
+                <li><a href="#appreciation">Tribute</a></li>
+                <li><a href="#final">Greeting</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <canvas id="particles-canvas"></canvas>
+
+
+    <div id="loading">
+        <div class="petals-wrap" id="petals-load"></div>
+        <div class="loading-icon">💌</div>
+        <div class="loading-title">Happy Mother's Day</div>
+        <p class="loading-sub">Preparing a special letter for Mom…</p>
+        <div class="loading-bar-wrap">
+            <div class="loading-bar"></div>
+        </div>
+    </div>
+
+
+    <div id="page-envelope">
+        <span class="float-deco" style="top:9%;left:7%;font-size:1.4rem;animation-delay:0s">🌸</span>
+        <span class="float-deco" style="top:18%;right:9%;font-size:1rem;animation-delay:1s">💕</span>
+        <span class="float-deco" style="bottom:14%;left:11%;font-size:1.2rem;animation-delay:.5s">🌷</span>
+        <span class="float-deco" style="bottom:18%;right:7%;font-size:.9rem;animation-delay:1.5s">✨</span>
+        <span class="float-deco" style="top:42%;left:3%;font-size:1.3rem;animation-delay:2s">🌺</span>
+        <span class="float-deco" style="top:36%;right:4%;font-size:1rem;animation-delay:.8s">💖</span>
+
+        <p class="env-title">A Special Letter For You</p>
+        <p class="env-sub">From someone who cares deeply</p>
+
+        <div class="env-scene" id="envScene">
+            <canvas id="sparkle-canvas"></canvas>
+
+            <div class="env-bob" id="envBob">
+                <div class="env-body-wrap" id="envBody">
+
+                    <!-- Main envelope box -->
+                    <div class="env-box" id="envBox">
+
+                        <!-- Bottom fold SVG -->
+                        <svg class="env-bottom-fold" viewBox="0 0 400 220" preserveAspectRatio="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <!-- left triangle fold -->
+                            <polygon points="0,220 0,0 200,130" fill="rgba(232,116,138,0.1)" />
+                            <!-- right triangle fold -->
+                            <polygon points="400,220 400,0 200,130" fill="rgba(232,116,138,0.08)" />
+                            <!-- bottom triangle fold -->
+                            <polygon points="0,220 400,220 200,100" fill="rgba(232,116,138,0.12)" />
+                            <!-- center diamond highlight -->
+                            <polygon points="0,220 200,100 400,220" fill="rgba(255,255,255,0.12)" />
+                        </svg>
+
+                        <!-- Address area -->
+                        <div class="env-address">
+                            <div class="env-address-name">Ivy Jessica Llagas</div>
+                        </div>
+
+                        <!-- Heart burst surprise -->
+                        <div class="burst-heart-center" id="burstCenter">💖</div>
+
+                        <!-- Flying hearts (positions set via JS) -->
+                        <div id="heartBurst"></div>
+                        <div id="driftHearts"></div>
+
+                        <!-- Torn edge that appears after tear -->
+                        <div class="env-torn-edge" id="tornEdge">
+                            <svg viewBox="0 0 400 20" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"
+                                style="width:100%;height:20px;">
+                                <path d="M0,0 L12,8 L24,2 L38,12 L52,4 L65,10 L78,3 L93,14 L108,5 L120,11 L134,2 
+                       L148,9 L162,3 L177,13 L192,4 L206,10 L220,1 L234,8 L248,3 L263,11 L278,5 
+                       L292,13 L308,2 L322,9 L336,3 L350,12 L364,4 L378,10 L390,5 L400,8 L400,20 L0,20 Z"
+                                    fill="#fce0ea" stroke="rgba(232,116,138,0.4)" stroke-width=".8" />
+                            </svg>
+                        </div>
+
+                        <!-- TOP TEAR STRIP -->
+                        <div class="env-top-strip" id="topStrip">
+                            <!-- dashed perforation line -->
+                            <div class="perf-line"></div>
+                            <!-- jagged bottom of strip -->
+                            <svg class="tear-edge" viewBox="0 0 400 12" preserveAspectRatio="none"
+                                xmlns="http://www.w3.org/2000/svg" style="width:100%;height:12px;">
+                                <path d="M0,12 L0,6 L10,10 L20,4 L32,9 L44,2 L56,8 L68,3 L80,10 L92,4 L104,9 
+                       L116,2 L128,7 L140,3 L152,10 L164,5 L176,9 L188,1 L200,7 L212,3 L224,10 
+                       L236,4 L248,8 L260,2 L272,9 L284,4 L296,10 L308,3 L320,8 L332,2 L344,9 
+                       L356,4 L368,10 L380,3 L392,8 L400,6 L400,12 Z" fill="#fce0ea" />
+                            </svg>
+                            <!-- scratch text & arrow -->
+                            <span class="scratch-text">✂ scratch to open ✂</span>
+                            <span class="scratch-arrow">›</span>
+                        </div>
+
+                    </div><!-- env-box -->
+                </div><!-- env-body-wrap -->
+            </div><!-- env-bob -->
+
+            <!-- Confetti container -->
+            <div class="confetti-wrap" id="confettiWrap"></div>
+        </div><!-- env-scene -->
+
+        <p class="env-hint" id="envHint">✦ Click the envelope to scratch it open ✦</p>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-content">
+            <div class="hero-tag">✦ A Special Tribute ✦</div>
+            <h1>Happy <span>Mother's</span><br>Day</h1>
+            <p>A heartfelt letter for the most loving and special person in our lives - the woman who made us who we
+                are.</p>
+            <a href="#letter" class="btn-primary">Read the Letter ↓</a>
+        </div>
+        <div class="floral-divider"></div>
+    </section>
+
+    <!-- LETTER -->
+    <section class="section-letter" id="letter">
+        <div class="section-inner">
+            <p class="section-label reveal">✦ Written with Love ✦</p>
+            <h2 class="section-title reveal">A Letter to Ivy Jessica Llagas</h2>
+            <p class="section-sub reveal">From Kean Moscoso</p>
+            <div class="letter-card reveal">
+                <div class="letter-corner lc-tl">🌸</div>
+                <div class="letter-corner lc-tr">🌷</div>
+                <div class="letter-corner lc-bl">🌺</div>
+                <div class="letter-corner lc-br">💐</div>
+
+                <span class="letter-date">May 10, 2026</span>
+
+                <div class="letter-body">
+                    <p>Dear Ivy Jessica Llagas,</p>
+                    <p>Hi Ivy Jessica Llagas, I'm Kean Moscoso. How are you? Happy Mother's Day!</p>
+                    <p>I just wanted to take a moment to send you my warmest greetings and let you know that I'm
+                        thinking of you
+                        today. I hope you are doing well, staying healthy, and finding happiness in all the little
+                        moments around
+                        you. Mother's Day is such a beautiful reminder of how important, strong, caring, and inspiring
+                        mothers are,
+                        and today is a special day to celebrate everything that you do.</p>
+
+                    <p>I also want to wish you more happiness, good health, strength, and success in everything you do.
+                        May your
+                        days ahead be brighter, lighter, and filled with positivity. I hope you continue to smile
+                        through every
+                        challenge and continue inspiring the people around you with your kindness and caring heart.</p>
+                    <p>Thank you for being such a wonderful person. Your warmth, dedication, and gentle spirit deserve
+                        recognition
+                        and appreciation. I hope this Mother's Day brings you countless reasons to smile and reminds you
+                        of how
+                        valuable and amazing you are. May your heart always be filled with peace, your home filled with
+                        happiness,
+                        and your life surrounded by people who genuinely care about you.</p>
+                    <p>And most especially, I hope you will always stay happy together with Aira. May your bond continue
+                        to grow
+                        stronger every day, filled with love, understanding, laughter, and beautiful memories. I hope
+                        Aira always
+                        brings joy to your heart, and I hope both of you continue supporting and caring for each other
+                        through every
+                        moment in life.</p>
+                    <p>I also admire how you always take care of your family with so much love and dedication. Your
+                        kindness,
+                        patience, and hardworking heart are truly inspiring. Not everyone can give so much care and
+                        strength every
+                        day and I hope you know that your efforts are deeply appreciated by the people around you.
+                        Your family is
+                        lucky to have someone as loving and caring as you.</p>
+                    <p>You are truly one of the best hardworking people I know. No matter how difficult life becomes,
+                        you continue
+                        doing your best and staying strong for the people you love. Your dedication, determination, and
+                        effort
+                        deserve so much respect and appreciation. I hope all your hard work brings more blessings,
+                        happiness,
+                        success, and beautiful opportunities into your life because you truly deserve them.</p>
+                    <p>No matter how simple or grand the celebration may be, I hope what matters most is that you feel
+                        loved
+                        today. Sometimes the most meaningful moments are the quiet and sincere ones shared with family,
+                        friends, and
+                        loved ones. I hope you receive all the love and appreciation you deserve, because mothers truly
+                        make the
+                        world brighter with their endless love and sacrifices.</p>
+                    <p>My family also wants to send their warmest Mother’s Day greetings to you. They wish you good
+                        health, happiness, peace, and more blessings in life. From our family to yours, we hope your
+                        Mother’s Day is filled with love, joy, and beautiful moments with the people you love most.</p>
+                    <p>Once again, Happy Mother's Day, Ivy Jessica Llagas! I wish you a wonderful celebration and many
+                        more
+                        beautiful
+                        memories ahead. Stay safe, stay healthy, and continue being the amazing and caring person that
+                        you are. May
+                        happiness always follow you wherever you go, and may every new day bring more blessings, peace,
+                        and love
+                        into your life. Enjoy your special day and take good care of yourself always.</p>
+                </div>
+                <span class="letter-sig">From Kean Moscoso </span>
+
+                <div class="hearts-row">💗 💗 💗 💗 💗</div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section-appreciation" id="appreciation">
+        <div class="section-inner" style="max-width:1000px;">
+            <p class="section-label reveal">✦ She Is Everything ✦</p>
+            <h2 class="section-title reveal">What Makes Her Extraordinary</h2>
+            <p class="section-sub reveal">In every season of life, she has been all of this and more.</p>
+
+            <div class="qualities-grid reveal">
+                <div class="quality-card">
+                    <span class="quality-icon">💗</span>
+                    <div class="quality-title">Loving</div>
+                    <div class="quality-desc">Her love is the kind that asks for nothing and gives everything
+                        boundless, pure,
+                        and forever.</div>
+                </div>
+                <div class="quality-card">
+                    <span class="quality-icon">🏔️</span>
+                    <div class="quality-title">Strong</div>
+                    <div class="quality-desc">She bends but never breaks. Her strength is the quiet mountain that
+                        shelters those
+                        she loves.</div>
+                </div>
+                <div class="quality-card">
+                    <span class="quality-icon">🕊️</span>
+                    <div class="quality-title">Patient</div>
+                    <div class="quality-desc">Through storms and silences, she waited, listened, and stayed grace made
+                        human.
+                    </div>
+                </div>
+                <div class="quality-card">
+                    <span class="quality-icon">🌷</span>
+                    <div class="quality-title">Caring</div>
+                    <div class="quality-desc">Every small act of tenderness she offered was a reminder that we are
+                        deeply, wholly
+                        seen.</div>
+                </div>
+                <div class="quality-card">
+                    <span class="quality-icon">✨</span>
+                    <div class="quality-title">Inspiring</div>
+                    <div class="quality-desc">She showed us what it looks like to live with courage, kindness, and
+                        infinite heart.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section-final" id="final">
+        <div class="floating-flowers" style="top:10%;left:5%;transform:rotate(-15deg);font-size:3rem;">🌸</div>
+        <div class="floating-flowers" style="top:20%;right:8%;transform:rotate(20deg);font-size:2.5rem;">🌷</div>
+        <div class="floating-flowers" style="bottom:15%;left:10%;transform:rotate(10deg);font-size:2rem;">💐</div>
+        <div class="floating-flowers" style="bottom:20%;right:5%;transform:rotate(-20deg);font-size:3rem;">🌺</div>
+        <div class="floating-flowers" style="top:50%;left:3%;font-size:1.5rem;">✨</div>
+        <div class="floating-flowers" style="top:40%;right:4%;font-size:1.5rem;">✨</div>
+
+        <div style="position:relative;z-index:1;">
+            <div class="sparkle-row reveal">✨ 🌸 💗 🌸 ✨</div>
+            <span class="final-title reveal">Happy Mother's Day</span>
+            <p class="final-message reveal">
+                "Thank you for your unconditional love, your quiet sacrifices, and your endless care.<br>
+                You are deeply loved, endlessly appreciated, and forever cherished.<br>
+                <em>Happy Mother's Day.</em>"
+            </p>
+            <div style="margin-bottom:2rem;" class="reveal">
+                <span
+                    style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--textl);letter-spacing:.05em;"> By: </span>
+                <span style="font-family:'Dancing Script',cursive;font-size:1.3rem;color:var(--rose);">Kean Moscoso
+                    💗</span>
+        <div id="burstContainer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
+    </section>
+
+    <footer>
+        <p>Made with <span>♥</span> for Ivy Jessica Llagas &nbsp;·&nbsp; From Kean Moscoso</p>
+    </footer>
+
+    <script>
+        // HERO BACKGROUND
+        (function () {
+            const bg = document.getElementById('heroBg');
+            const colors = ['#f7c5d0', '#e8dff5', '#f5e8c0', '#fce8ed', '#d4c5ee', '#e6c97a'];
+            const petals = ['🌸', '🌷', '🌺', '🌼', '🌻', '💮'];
+            for (let i = 0; i < 22; i++) {
+                const el = document.createElement('div');
+                el.className = 'petal';
+                const size = Math.random() * 50 + 20;
+                const left = Math.random() * 100;
+                const dur = Math.random() * 12 + 8;
+                const delay = Math.random() * 10;
+                el.style.cssText = `width:${size}px;height:${size}px;left:${left}%;background:${colors[i % colors.length]};animation-duration:${dur}s;animation-delay:-${delay}s;transform-origin:center;`;
+                bg.appendChild(el);
+            }
+            const heroContent = document.querySelector('.hero-content');
+            for (let i = 0; i < 12; i++) {
+                const h = document.createElement('div');
+                h.className = 'heart-float';
+                h.textContent = '💗';
+                h.style.cssText = `left:${Math.random() * 90 + 5}%;top:${Math.random() * 80 + 10}%;animation-duration:${Math.random() * 3 + 3}s;animation-delay:${Math.random() * 2}s;font-size:${Math.random() * .8 + .8}rem;`;
+                bg.appendChild(h);
+            }
+        })();
+
+
+        function burstHearts() {
+            const c = document.getElementById('burstContainer');
+            const emojis = ['💗', '🌸', '✨', '💕', '🌷', '💖', '⭐'];
+            for (let i = 0; i < 40; i++) {
+                const span = document.createElement('span');
+                span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                const x = 20 + Math.random() * 60;
+                const startY = 40 + Math.random() * 20;
+                span.style.cssText = `position:absolute;left:${x}%;top:${startY}%;font-size:${1 + Math.random() * 1.5}rem;pointer-events:none;animation:burstAnim ${1.5 + Math.random()}s ease-out forwards;animation-delay:${Math.random() * .6}s;`;
+                c.appendChild(span);
+                setTimeout(() => span.remove(), 3000);
+            }
+            const style = document.getElementById('burstStyle') || document.createElement('style');
+            style.id = 'burstStyle';
+            style.textContent = `@keyframes burstAnim{0%{opacity:1;transform:translateY(0) scale(0);}20%{opacity:1;transform:translateY(-20px) scale(1.2);}100%{opacity:0;transform:translateY(-120px) scale(.6);}}`;
+            document.head.appendChild(style);
+        }
+    </script>
+
+    <script>
+
+        (function () {
+            const wrap = document.getElementById('petals-load');
+            const icons = ['🌸', '💕', '✨', '🌷', '💖', '🌺', '⭐', '🩷'];
+            for (let i = 0; i < 20; i++) {
+                const el = document.createElement('span');
+                el.className = 'petal';
+                el.textContent = icons[i % icons.length];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.animationDuration = (3.5 + Math.random() * 4.5) + 's';
+                el.style.animationDelay = (Math.random() * 5) + 's';
+                el.style.fontSize = (0.75 + Math.random() * 1.3) + 'rem';
+                wrap.appendChild(el);
+            }
+        })();
+
+
+        (function () {
+            const c = document.getElementById('particles-canvas');
+            const ctx = c.getContext('2d');
+            let W, H, pts = [];
+            const resize = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+            window.addEventListener('resize', resize); resize();
+            function Pt() {
+                this.reset = () => {
+                    this.x = Math.random() * W; this.y = Math.random() * H;
+                    this.vx = (Math.random() - .5) * .35; this.vy = -.25 - Math.random() * .45;
+                    this.r = 1 + Math.random() * 2; this.a = .25 + Math.random() * .4;
+                    this.col = ['#f2a7b8', '#e8d5a3', '#d4b8e0', '#f8c4a0', '#fde8ee'][Math.floor(Math.random() * 5)];
+                }; this.reset();
+            }
+            for (let i = 0; i < 70; i++) pts.push(new Pt());
+            (function draw() {
+                ctx.clearRect(0, 0, W, H);
+                pts.forEach(p => {
+                    p.x += p.vx; p.y += p.vy;
+                    if (p.y < -10 || p.x < -10 || p.x > W + 10) p.reset();
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.col; ctx.globalAlpha = p.a; ctx.fill(); ctx.globalAlpha = 1;
+                }); requestAnimationFrame(draw);
+            })();
+        })();
+
+
+        const sparkCanvas = document.getElementById('sparkle-canvas');
+        const sparkCtx = sparkCanvas.getContext('2d');
+        let sparkParticles = [];
+        function resizeSpark() {
+            const scene = document.getElementById('envScene');
+            sparkCanvas.width = scene.offsetWidth;
+            sparkCanvas.height = scene.offsetHeight;
+        }
+        function spawnSparkBurst(cx, cy) {
+            for (let i = 0; i < 40; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 2 + Math.random() * 6;
+                sparkParticles.push({
+                    x: cx, y: cy,
+                    vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+                    r: 2 + Math.random() * 3,
+                    alpha: 1,
+                    col: ['#f2a7b8', '#c9a96e', '#d4b8e0', '#e8748a', '#fff', '#f8c4a0'][Math.floor(Math.random() * 6)],
+                    life: 0, maxLife: 40 + Math.random() * 30,
+                    shape: Math.random() > .5 ? 'circle' : 'star'
+                });
+            }
+        }
+        function drawSpark() {
+            sparkCtx.clearRect(0, 0, sparkCanvas.width, sparkCanvas.height);
+            sparkParticles = sparkParticles.filter(p => {
+                p.x += p.vx; p.y += p.vy; p.vy += .08; p.life++;
+                p.alpha = 1 - (p.life / p.maxLife);
+                if (p.alpha <= 0) return false;
+                sparkCtx.save();
+                sparkCtx.globalAlpha = p.alpha;
+                if (p.shape === 'star') {
+                    sparkCtx.translate(p.x, p.y);
+                    sparkCtx.fillStyle = p.col;
+                    drawStar(sparkCtx, 0, 0, p.r, p.r * 2.2, 5);
+                    sparkCtx.fill();
+                } else {
+                    sparkCtx.beginPath(); sparkCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    sparkCtx.fillStyle = p.col; sparkCtx.fill();
+                }
+                sparkCtx.restore();
+                return true;
+            });
+            requestAnimationFrame(drawSpark);
+        }
+        function drawStar(ctx, cx, cy, ir, or, pts) {
+            ctx.beginPath();
+            for (let i = 0; i < pts * 2; i++) {
+                const r = i % 2 === 0 ? or : ir;
+                const a = (i * Math.PI) / pts - Math.PI / 2;
+                i === 0 ? ctx.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r)
+                    : ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+            }
+            ctx.closePath();
+        }
+        drawSpark();
+
+
+        function spawnConfetti() {
+            const wrap = document.getElementById('confettiWrap');
+            wrap.innerHTML = '';
+            const colors = ['#f2a7b8', '#c9a96e', '#d4b8e0', '#e8748a', '#f8c4a0', '#fde8ee', '#b8e4f2'];
+            for (let i = 0; i < 36; i++) {
+                const el = document.createElement('div');
+                el.className = Math.random() > .5 ? 'conf-dot' : 'conf-rect';
+                const angle = (i / 36) * 360;
+                const dist = 80 + Math.random() * 100;
+                const vx = Math.cos(angle * Math.PI / 180) * dist;
+                const vy = Math.sin(angle * Math.PI / 180) * dist - 60;
+                el.style.setProperty('--cx', `translateX(${vx}px)`);
+                el.style.setProperty('--cy', `translateY(${vy}px)`);
+                el.style.background = colors[Math.floor(Math.random() * colors.length)];
+                el.style.animationDelay = (Math.random() * .4) + 's';
+                el.style.transform = `rotate(${Math.random() * 360}deg)`;
+                wrap.appendChild(el);
+            }
+        }
+
+
+        window.addEventListener('load', () => {
+            resizeSpark();
+            window.addEventListener('resize', resizeSpark);
+            setTimeout(() => document.getElementById('loading').classList.add('hide'), 2700);
+        });
+
+
+        let opened = false;
+        let scratchProgress = 0;
+        let scratchInterval = null;
+
+        document.getElementById('envScene').addEventListener('click', startScratch);
+        document.getElementById('envScene').addEventListener('touchstart', startScratch, { passive: true });
+
+        function startScratch() {
+            if (opened) return;
+            if (scratchInterval) return;
+
+
+            document.getElementById('envBob').classList.add('no-bob');
+
+
+            const strip = document.getElementById('topStrip');
+            const hint = document.getElementById('envHint');
+            hint.textContent = '✦ Tearing open… ✦';
+
+
+            const body = document.getElementById('envBody');
+            body.style.animation = 'scratch-shake .4s ease';
+            body.style.setProperty('animation-fill-mode', 'forwards');
+
+
+            let prog = 0;
+            strip.style.background = `linear-gradient(180deg,#fce4ed,#f7cdd8)`;
+
+            scratchInterval = setInterval(() => {
+                prog += 3.5;
+
+                strip.style.background = `linear-gradient(90deg, 
+    rgba(232,116,138,0.25) ${prog - 10}%, 
+    rgba(255,240,245,0.9) ${prog}%, 
+    #fce4ed ${prog + 5}%)`;
+
+                if (prog >= 100) {
+                    clearInterval(scratchInterval);
+                    scratchInterval = null;
+                    doTear();
+                }
+            }, 18);
+        }
+
+        function doTear() {
+            opened = true;
+            const envBox = document.getElementById('envBox');
+            const hint = document.getElementById('envHint');
+
+
+            envBox.classList.add('tearing', 'cracked');
+
+
+            spawnHeartBurst();
+
+
+            spawnConfetti();
+            const scene = document.getElementById('envScene');
+            const cx = scene.offsetWidth / 2;
+            const cy = scene.offsetHeight * .22;
+            spawnSparkBurst(cx, cy);
+
+            hint.textContent = '✦ Surprise! ✦';
+
+            setTimeout(showLetterPage, 3000);
+        }
+
+        function spawnHeartBurst() {
+            const envBox = document.getElementById('envBox');
+            const burstWrap = document.getElementById('heartBurst');
+            const driftWrap = document.getElementById('driftHearts');
+            burstWrap.innerHTML = '';
+            driftWrap.innerHTML = '';
+
+            const hearts = ['💖', '💕', '💗', '💓', '💞', '🩷', '❤️', '💝', '💘', '✨', '🌸', '⭐', '🌷', '💫'];
+            const drifters = ['💖', '💕', '💗', '🩷', '🌸', '💞', '✨', '💓'];
+
+            // Burst hearts fly outward from center
+            const cx = envBox.offsetWidth / 2;
+            const cy = envBox.offsetHeight / 2;
+
+            for (let i = 0; i < 22; i++) {
+                const el = document.createElement('span');
+                el.className = 'burst-heart';
+                const angle = (i / 22) * Math.PI * 2;
+                const dist = 60 + Math.random() * 110;
+                const tx = Math.cos(angle) * dist;
+                const ty = Math.sin(angle) * dist - 20;
+                const r1 = (Math.random() * 40 - 20) + 'deg';
+                const r2 = (Math.random() * 60 - 30) + 'deg';
+                const dur = (.9 + Math.random() * .7) + 's';
+                const delay = (Math.random() * .4) + 's';
+                el.textContent = hearts[i % hearts.length];
+                el.style.cssText = `
+        position:absolute;
+        left:${cx}px; top:${cy}px;
+        --tx:${tx}px; --ty:${ty}px;
+        --r1:${r1}; --r2:${r2};
+        --dur:${dur}; --delay:${delay};
+        font-size:${1.1 + Math.random() * 1.2}rem;
+      `;
+                burstWrap.appendChild(el);
+            }
+
+
+            for (let i = 0; i < 12; i++) {
+                const el = document.createElement('span');
+                el.className = 'drift-heart';
+                const dx = (Math.random() * 160 - 80) + 'px';
+                const wobble = (Math.random() * 30 - 15) + 'px';
+                const ddur = (1.4 + Math.random() * 1.2) + 's';
+                const ddelay = (.2 + Math.random() * .9) + 's';
+                el.textContent = drifters[i % drifters.length];
+                el.style.cssText = `
+        position:absolute;
+        left:${cx}px; bottom:${envBox.offsetHeight * .5}px;
+        --dx:${dx}; --wobble:${wobble};
+        --ddur:${ddur}; --ddelay:${ddelay};
+        font-size:${.9 + Math.random() * .9}rem;
+      `;
+                driftWrap.appendChild(el);
+            }
+
+
+            void burstWrap.offsetWidth;
+        }
+
+        function showLetterPage() {
+
+            document.getElementById('page-envelope').classList.add('hide');
+
+
+            document.body.classList.remove('intro');
+            document.documentElement.classList.remove('intro-scroll');
+
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+
+
+            initScrollReveal();
+        }
+
+
+        function readAgain() {
+            opened = false;
+            scratchProgress = 0;
+            if (scratchInterval) { clearInterval(scratchInterval); scratchInterval = null; }
+
+            const lp = document.getElementById('page-letter');
+            lp.classList.remove('visible');
+            setTimeout(() => lp.classList.remove('show'), 700);
+
+            document.documentElement.classList.add('intro-scroll');
+            document.body.classList.add('intro');
+            document.getElementById('page-envelope').classList.remove('hide');
+
+
+            const envBox = document.getElementById('envBox');
+            envBox.classList.remove('tearing', 'cracked');
+            document.getElementById('envBob').classList.remove('no-bob');
+            document.getElementById('topStrip').style.background = '';
+            document.getElementById('topStrip').style.animation = '';
+            document.getElementById('envHint').textContent = '✦ Click the envelope to scratch it open ✦';
+            document.getElementById('confettiWrap').innerHTML = '';
+            document.getElementById('heartBurst').innerHTML = '';
+            document.getElementById('driftHearts').innerHTML = '';
+            sparkParticles = [];
+
+            window.scrollTo(0, 0);
+        }
+
+
+        function initScrollReveal() {
+            const obs = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: .12 });
+
+            document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+        }
+
+        (function () {
+            const navToggle = document.getElementById('navToggle');
+            const navLinks = document.getElementById('navLinks');
+
+            if (!navToggle || !navLinks) return;
+
+            navToggle.addEventListener('click', () => {
+                const isOpen = navLinks.classList.toggle('show');
+                navToggle.classList.toggle('active', isOpen);
+                navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('show');
+                    navToggle.classList.remove('active');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+        })();
+
+    </script>
+
+</body>
+
+</html>
